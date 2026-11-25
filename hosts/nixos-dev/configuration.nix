@@ -8,6 +8,10 @@
   imports = [
     ./hardware-configuration.nix
     ./desktop-tools.nix
+    # Herdr DESKTOP app (native GUI) — distinct from the herdr TUI in
+    # home/todd-base.nix; separate program, separate agents. Packaged from
+    # upstream's prebuilt tarball because it ships no flake.
+    ../../modules/herdr-app.nix
   ];
 
   # Boot loader configuration
