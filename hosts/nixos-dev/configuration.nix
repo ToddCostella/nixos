@@ -12,6 +12,10 @@
     # home/todd-base.nix; separate program, separate agents. Packaged from
     # upstream's prebuilt tarball because it ships no flake.
     ../../modules/herdr-app.nix
+    # FreshRSS reader. Pulls in nginx + php-fpm (sqlite, no db server),
+    # served on http://localhost:4080 only. Belongs on home-server
+    # eventually; see the module header.
+    ../../modules/freshrss.nix
   ];
 
   # Boot loader configuration
