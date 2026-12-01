@@ -131,7 +131,10 @@
   # Enable Bluetooth
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
-  services.blueman.enable = true;
+  # No blueman: COSMIC's own Bluetooth applet manages devices. Running both
+  # meant two clients raced to reconnect after every resume
+  # ("br-connection-busy"). GNOME (the fallback) has its own Bluetooth UI.
+  # If the COSMIC panel applets die on resume, use `bluetoothctl` instead.
 
   # fwupd - Firmware update daemon for Dell and other hardware
   services.fwupd.enable = true;
