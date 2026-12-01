@@ -36,9 +36,12 @@ tagged edits, and replace `mods/spaces-img/main.js` with the result.
   version running.
 - **Escape hatch:** `ctrl-alt-shift-escape` drops back to the stock `main`
   layout; switch back with `ctrl-shift-l`.
-- **Symlinks and hot reload:** the app's watcher did NOT follow a symlink created
-  while it was running — edits here were ignored until `touch -h` on the link
-  in `~/.config/herdr-app`. Restart the app after the links first appear.
+- **Symlinks and hot reload:** edits in this checkout hot-reload through the
+  links, but the app's watcher only follows symlinks that exist when it
+  starts. If a link is newly added (a new path in `modules/herdr-app.nix`),
+  restart the app once after the rebuild; until then edits are ignored
+  (`touch -h` on the link in `~/.config/herdr-app` forces a one-off reload).
+  Verified 2026-12-01 on herdr-app 0.1.18.
 
 ## Image credits
 
