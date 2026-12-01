@@ -113,4 +113,33 @@ let
 in
 {
   environment.systemPackages = [ herdr-app ];
+
+  # Personal herdr-app customisations, kept in ../herdr-app/ (see its README).
+  #
+  # mkOutOfStoreSymlink, NOT a plain `source = ./...`: the app edits and
+  # hot-reloads its own config folder (agents are meant to change it by editing
+  # files, and it rewrites gpui-kit.d.ts / jsconfig.json inside each mod on every
+  # start). A /nix/store copy would be read-only and every tweak would need a
+  # rebuild. This links straight to the checkout instead, so edits stay live and
+  # show up as git diffs.
+  #
+  # Only paths we OWN are linked. ~/.config/herdr-app also holds Herdr's shipped
+  # mods/layouts and AGENTS.md (overwritten on every start) and runtime state
+  # (shared.json, view.json, layouts/.state/) — never link those.
+  #
+  # force: the targets existed as hand-made files/links before this was
+  # declared; replace them rather than leaving .hm-backup copies the app would
+  # try to load as a mod.
+  home-manager.users.todd = { config, ... }:
+    let
+      repo = "${config.home.homeDirectory}/nixos-config/herdr-app";
+      link = p: {
+        source = config.lib.file.mkOutOfStoreSymlink "${repo}/${p}";
+        force = true;
+      };
+    in
+    {
+      xdg.configFile."herdr-app/mods/spaces-img" = link "mods/spaces-img";
+      xdg.configFile."herdr-app/layouts/main-img.json" = link "layouts/main-img.json";
+    };
 }

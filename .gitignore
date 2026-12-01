@@ -11,3 +11,8 @@ __pycache__/
 
 # Local working artifacts (snapshots, scratch)
 /tmp/
+
+# herdr-app rewrites these inside every mod on each start (type files for
+# editor tooling); they track the app version, not our code.
+herdr-app/mods/*/gpui-kit.d.ts
+herdr-app/mods/*/jsconfig.json

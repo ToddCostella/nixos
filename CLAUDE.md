@@ -52,6 +52,8 @@ nixos-config/
 ├── scripts/                             # start-server.sh, start-mail.sh, home-server-install.sh,
 │                                        #   vm-guest-install.sh, vm-guest-provision.sh
 ├── docs/                                # vm-guest-install.md, new-drives-plan.md, rack-wishlist.md
+├── herdr-app/                           # Herdr DESKTOP app customisations (layout + spaces-img
+│                                        #   mod), linked into ~/.config/herdr-app — see README there
 └── start-dev.sh                         # Launch herdr workspace for nixos-config work
 ```
 
@@ -464,6 +466,23 @@ QMK is not an option on this machine: the keyboard is driven by Dell's
 non-reflashable embedded controller. If keyboard remapping is ever wanted
 again, put modifiers somewhere never typed — a `caps`-style hold or thumb
 keys — not on the home row.
+
+## herdr-app (desktop app) customisations
+
+The Herdr **desktop app** (`herdr-app`, packaged in `modules/herdr-app.nix`,
+nixos-dev only) is a different program from the herdr TUI above, with its own
+server and config folder, `~/.config/herdr-app`. That folder is the app's whole
+UI as hot-reloaded files; its `AGENTS.md` (rewritten by the app on every start)
+documents it.
+
+Our own files live in `herdr-app/` in this repo: a `main-img` layout and a
+`spaces-img` mod that shows an image per space. `modules/herdr-app.nix` links
+each one into `~/.config/herdr-app` with **`mkOutOfStoreSymlink`, not a store
+copy**, because the app writes into its config folder and edits must stay live.
+Link only paths we own. Herdr's shipped mods/layouts are replaced on every start,
+and `shared.json` / `view.json` / `layouts/.state/` are runtime state. See
+`herdr-app/README.md` for adding space images, and for the symlink/hot-reload
+caveat.
 
 ## Screenshot Tools
 
