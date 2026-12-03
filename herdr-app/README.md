@@ -7,8 +7,10 @@ hot-reloads) this checkout directly — no rebuild needed to iterate.
 
 | Path | What |
 |---|---|
-| `layouts/main-img.json` | Clone of the shipped `main` layout; only change: the spaces list uses `spaces-img` |
+| `layouts/main-img.json` | Clone of the shipped `main` layout: the spaces list uses `spaces-img`, the tab bar uses `tabs-plus`, and the right panel stack gains a `jira` block |
 | `mods/spaces-img/` | Clone of the shipped `spaces` mod that shows an image per space |
+| `mods/tabs-plus/` | Clone of the shipped `tabs` mod that adds extra panel buttons (`EXTRA_PANELS`) next to Files/Changes, only in matching spaces. Edits tagged `tabs-plus` |
+| `mods/jira/` | Side panel listing my open Jira issues (In Progress / To Do, Epics excluded) grouped into collapsible epic sections. Shown in `buoyancy` spaces. Reads `JIRA_EMAIL` / `JIRA_API_TOKEN` from `~/.secrets.env` (`refresh-secrets`) |
 
 Everything else in `~/.config/herdr-app` is Herdr's (shipped mods/layouts and
 `AGENTS.md`, rewritten on every start) or runtime state (`shared.json`,

@@ -250,6 +250,11 @@
       # Proton Mail Bridge password (local IMAP/SMTP on 127.0.0.1:1143/1025).
       # Item title has an '@' so reference by item ID, not name.
       export PROTON_BRIDGE_PASS="{{ op://Private/emcficrzzff7fk4z24uq6hmjoi/bridge_password }}"
+      # Jira Cloud (buoyancy.atlassian.net) for the herdr-app Jira panel
+      # (herdr-app/mods/jira). An "API Credential" item: username = the
+      # Atlassian account email, credential = the API token.
+      export JIRA_EMAIL="{{ op://Private/Atlassian API Token/username }}"
+      export JIRA_API_TOKEN="{{ op://Private/Atlassian API Token/credential }}"
     '';
 
     ".ssh/allowed_signers".text = ''

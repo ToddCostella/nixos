@@ -52,8 +52,8 @@ nixos-config/
 ├── scripts/                             # start-server.sh, start-mail.sh, home-server-install.sh,
 │                                        #   vm-guest-install.sh, vm-guest-provision.sh
 ├── docs/                                # vm-guest-install.md, new-drives-plan.md, rack-wishlist.md
-├── herdr-app/                           # Herdr DESKTOP app customisations (layout + spaces-img
-│                                        #   mod), linked into ~/.config/herdr-app — see README there
+├── herdr-app/                           # Herdr DESKTOP app customisations (layout + spaces-img,
+│                                        #   tabs-plus, jira mods), linked into ~/.config/herdr-app
 └── start-dev.sh                         # Launch herdr workspace for nixos-config work
 ```
 
@@ -475,8 +475,10 @@ server and config folder, `~/.config/herdr-app`. That folder is the app's whole
 UI as hot-reloaded files; its `AGENTS.md` (rewritten by the app on every start)
 documents it.
 
-Our own files live in `herdr-app/` in this repo: a `main-img` layout and a
-`spaces-img` mod that shows an image per space. `modules/herdr-app.nix` links
+Our own files live in `herdr-app/` in this repo: a `main-img` layout, a
+`spaces-img` mod that shows an image per space, and a Jira panel (`jira` mod,
+opened from a button the `tabs-plus` mod adds in buoyancy spaces; credentials
+from `JIRA_EMAIL` / `JIRA_API_TOKEN` in `~/.secrets.env`). `modules/herdr-app.nix` links
 each one into `~/.config/herdr-app` with **`mkOutOfStoreSymlink`, not a store
 copy**, because the app writes into its config folder and edits must stay live.
 Link only paths we own. Herdr's shipped mods/layouts are replaced on every start,

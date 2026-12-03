@@ -140,6 +140,8 @@ in
     in
     {
       xdg.configFile."herdr-app/mods/spaces-img" = link "mods/spaces-img";
+      xdg.configFile."herdr-app/mods/tabs-plus" = link "mods/tabs-plus";
+      xdg.configFile."herdr-app/mods/jira" = link "mods/jira";
       xdg.configFile."herdr-app/layouts/main-img.json" = link "layouts/main-img.json";
     };
 }
